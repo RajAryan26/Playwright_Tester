@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Playwright Test Runner</title>
+  <style>
+    body {
+      font-family: 'Fira Code', 'Courier New', Courier, monospace;
+      background-color: #1e1e1e;
+      color: #d4d4d4;
+      padding: 2rem;
+      margin: 0;
+    }
+
+    h1, h2 {
+      color: #61dafb;
+      font-weight: normal;
+      border-left: 5px solid #007acc;
+      padding-left: 10px;
+    }
+
+    form {
+      margin: 1.5rem 0;
+    }
+
+    button {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #fff;
+      background-color: #007acc;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0, 122, 204, 0.3);
+    }
+
+    button:hover {
+      background-color: #005a9e;
+    }
+
+    iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+      margin-top: 2rem;
+      border-radius: 6px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+
+    p {
+      font-family: inherit;
+    }
+
+    .error {
+      color: #ff5370;
+      font-weight: bold;
+    }
+
+   
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.015),
+        rgba(255, 255, 255, 0.015) 1px,
+        transparent 1px,
+        transparent 2px
+      );
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <h1>Test CRM</h1>
+
+  <form action="/run-tests" method="get">
+    <button type="submit">▶ Run Playwright Tests</button>
+  </form>
+
+  <% if (reportReady) { %>
+    <h2>Test Report</h2>
+    <iframe src="/report/index.html"></iframe>
+  <% } %>
+</body>
+</html>
+
